@@ -2,12 +2,10 @@ import type { Metadata } from "next";
 // 変更点: Yomogi をインポート
 import { Yomogi, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import { MainLayout } from "@/components/layout/main-layout";
 import { getAllPosts } from "@/lib/mdx";
 import { generateFileTree } from "@/lib/generate-file-tree";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Analytics } from "@vercel/analytics/next";
 
 // 変更点: Yomogiの読み込み設定
 const yomogi = Yomogi({
@@ -84,8 +82,6 @@ export default async function RootLayout({
         />
         <MainLayout tree={fileTree}>{children}</MainLayout>
         <SpeedInsights />
-        <Analytics />
-        <GoogleAnalytics gaId="G-SFN4E61ERK" />
       </body>
     </html>
   );
